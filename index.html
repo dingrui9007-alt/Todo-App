@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我是最棒的</title>
+</head>
+<body><!--只用关心在 body 内写代码-->
+
+    <div class="todo-app"><!--白盒子-->
+        <div class="title">Cheryshev的Todo App</div><!--白盒子里的标题-->
+        
+        <div class="todo-form"><!--装 输入框、按钮的盒子-->
+            <input class="todo-input" type="text" placeholder="Add a todo"><!--占位符-->
+            <div class="todo-buttom">Add Todo</div>    
+        </div><!--想让这两个东西横着排列，在下面的style里给上一级的盒子加上display:flex;属性就可以了-->
+       
+        <div class="item completed"><!--一个盒子可以同时拥有多个类名 空格隔开-->
+            <div >
+                <input type="checkbox"><!--块级元素，强制独占一行-->
+                <span class="name">吃饭</span><!--span是行内元素，可以包文字-->
+            </div>
+            <div class="del">del</div>
+        </div>
+        <div class="item">
+            <div >
+                <input type="checkbox"><!--块级元素，强制独占一行-->
+                <span class="name">吃饭</span><!--span是行内元素，可以包文字-->
+            </div>
+            <div class="del">del</div>
+        </div>
+        <div class="item">
+            <div >
+                <input type="checkbox"><!--块级元素，强制独占一行-->
+                <span class="name">吃饭</span><!--span是行内元素，可以包文字-->
+            </div>
+            <div class="del">del</div>
+        </div>
+    </div>
+    
+    <style>
+        
+        body {
+            margin: 8px;/*浏览器默认给 body 加 8px 上下左右外边距，这里相当于写了一句废话*/
+            background: linear-gradient(to right,pink,orange);
+           
+        }
+        .todo-app {
+            width:98%;
+            height: 500px;
+            padding-top: 30px;/*解决margin塌陷（父子、兄弟），padding是内边距*/
+            box-sizing: border-box;/*把padding和border算进width/height里，让我写的尺寸就是最终肉眼可见的盒子尺寸≠实际内容区域*/
+            background-color: #ffffff;
+            margin: 40px auto;/*让盒子上下边距40px、水平居中*/
+            border-radius: 5px;/*圆角*/
+        }
+        .title {
+            font-size: 30px;/*30px字体大小*/
+            font-weight: 700;/*字体粗细*/
+            text-align: center;/*文字水平居中*/
+        }
+        .todo-form {
+            display: flex;/*让子元素 输入框、按钮 横向排列，flex居中属性*/
+            padding-left: 20px;
+            padding-top: 30px;
+            margin-bottom: 50px;
+        }
+        .todo-input {
+            border: 1px solid #dfe1e5;/*边框粗细、实线、颜色*/
+            outline: none;/*去掉输入框被选中时的边框颜色显现*/
+            width: 60%;/*占父级盒子todo-form宽度的60%，其实父级todo-form的宽度没有特别限制的话就跟爷级todo-app的宽度一样*/
+            height:50px;
+            padding-left:15px;/*让输入的文字离左边框10px*/
+            border-radius:20px 0 0 20px;/*给输入框左边加2个圆角，从左上顺时针转一圈*/
+        }
+        .todo-buttom {
+            width: 100px;
+            height: 52px;/*为什么不是50px——为了匹配文本框todo-input盒子的实际高度 = height50 + padding + border2*/
+            line-height: 52px;/*行号和实际内容区域（height-padding-border）一样高时，文字垂直居中*/
+            background: linear-gradient(to right,pink,orange);
+            border-radius:0 20px 20px 0;
+            text-align: center;
+            color:#ffffff;/*字体颜色*/
+            cursor: pointer;/*鼠标悬停时显示小手*/
+            user-select: none;/*禁止选中文字*/
+        } 
+        .item {
+           display: flex;/*让子元素 输入框、按钮 横向排列，flex居中属性*/ 
+           width: 80%;
+           height: 40px;
+           padding: 10px;/*上下左右内边距*/
+           box-sizing: border-box;/*让盒子尺寸就是我写的width、height*/
+           margin:20px auto;/*盒子上下边距20px，水平居中*/
+           /*line-height: 40px;——行高和实际内容区域不一样高，文字偏下1px*/
+           align-items: center;/*让子元素垂直居中，不受padding影响*/
+           border-radius:20px;
+           box-shadow: 0 2px 4px rgba(0,0,0,0.2);/*盒子阴影：水平偏移、垂直偏移、模糊半径、颜色、透明度*/
+           justify-content: space-between;/*让子元素在水平方向平分空间*/
+
+        }
+        .del {
+            color: red;
+            cursor: pointer;/*鼠标悬停时显示小手*/
+        }
+        .completed {
+            text-decoration: line-through;/*加删除线*/
+            opacity: 0.4;/*透明度40%*/
+        }
+
+
+    </style>
+
+    
+
+</body>
+</html>
+  
